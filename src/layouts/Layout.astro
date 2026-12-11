@@ -10,6 +10,7 @@ import '../styles/global.css';
 import { Image, getImage } from 'astro:assets';
 import logoImg from '../assets/rovar-logo.png';
 import heroImg from '../assets/rovar-frontpage.jpg';
+import barlowRegular from '../assets/fonts/barlow-regular.woff2?url';
 import { locales, localeInfo, defaultLocale } from '../i18n/locales.js';
 import { pages, pathFor, resolveRoute, localesWithPage } from '../i18n/routes.js';
 import { ui } from '../i18n/ui.js';
@@ -54,6 +55,8 @@ const pageLocales = localesWithPage(page);
   {!isPreview && <link rel="sitemap" href={`${base}/sitemap-index.xml`}>}
   {isPreview && <meta name="robots" content="noindex">}
   {page === 'home' && <link rel="preload" as="image" href={ogImage.src} />}
+  {/* The board's date wraps to two lines in a wider fallback font. */}
+  {page === 'ferry' && <link rel="preload" as="font" type="font/woff2" href={barlowRegular} crossorigin />}
   {pageLocales.map((l) => (
     <link rel="alternate" hreflang={l} href={`${site}${pathFor(page, l)}`} />
   ))}

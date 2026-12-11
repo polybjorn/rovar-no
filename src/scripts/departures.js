@@ -308,6 +308,13 @@ function rememberRows(id, count) {
 const placeholder = (id) =>
   `<ul class="dep-skeleton"><li>${esc(S.loading)}</li>${'<li aria-hidden="true"><span></span></li>'.repeat(rememberedRows(id) - 1)}</ul>`;
 
+// The first load never makes the board shorter than the page was built with,
+// whatever replaces the placeholder: fewer rows, or one line of error. The
+// page below would otherwise jump up under the reader.
+function holdHeight(el) {
+  el.style.minHeight = `${el.offsetHeight}px`;
+}
+
 let lastLoad = 0;
 
 // fresh: a new board (first load, day change) animates in. A background
@@ -317,6 +324,7 @@ async function loadAll(fresh = false) {
   ["from-rovar", "from-haugesund"].forEach(id => {
     const el = document.getElementById(id);
     if (el && !el.querySelector(".dep-list")) {
+      holdHeight(el);
       el.innerHTML = placeholder(id);
     }
   });
@@ -330,12 +338,20 @@ async function loadAll(fresh = false) {
     ]);
     render("from-rovar", filterRoute(rovar, "to-haugesund", targetDate), fresh);
     render("from-haugesund", filterRoute(haugesund, "to-rovar", targetDate), fresh);
+    // A day the reader picks is a change they asked for, so it may shrink.
+    if (fresh && lastLoad) {
+      ["from-rovar", "from-haugesund"].forEach(id => {
+        document.getElementById(id)?.style.removeProperty("min-height");
+      });
+    }
     lastLoad = Date.now();
   } catch (err) {
     ["from-rovar", "from-haugesund"].forEach(id => {
       prevRows.delete(id);
       const el = document.getElementById(id);
-      if (el) el.innerHTML = `<div class="dep-error">${esc(S.error)}</div>`;
+      if (!el) return;
+      holdHeight(el);
+      el.innerHTML = `<div class="dep-error">${esc(S.error)}</div>`;
     });
   }
 }
