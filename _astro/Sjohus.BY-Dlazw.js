@@ -1,0 +1,1 @@
+var e={src:`/rovar-no/_astro/Rvr_DSC0084-Edit.CnrXhpd1.jpg`,width:1431,height:931,format:`jpg`},t={src:`/rovar-no/_astro/Sjohus.BJYgATRP.jpg`,width:1300,height:866,format:`jpg`};export{e as n,t};
