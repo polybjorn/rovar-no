@@ -8,6 +8,7 @@
     "preview": "astro preview",
     "preview:build": "node scripts/build-preview.mjs",
     "astro": "astro",
+    "check": "astro sync && tsc --noEmit --runExternalCode",
     "clean": "rm -rf node_modules/.astro dist",
     "i18n:check": "node scripts/i18n-check.mjs",
     "i18n:new": "node scripts/i18n-new.mjs",
@@ -40,8 +41,8 @@
     "fsevents@2.3.3": true
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
-    "typescript": "^6.0.3",
+    "@astrojs/ts-content-mapper": "^0.2.1",
+    "typescript": "^7.1.2",
     "unist-util-visit": "^5.1.0",
     "yaml": "^2.9.1"
   },
