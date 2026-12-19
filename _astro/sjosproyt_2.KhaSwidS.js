@@ -1,0 +1,1 @@
+var e={src:`/rovar-no/_astro/sjosproyt_2.C55G9ay2.jpg`,width:1349,height:891,format:`jpg`};export{e as t};
