@@ -514,6 +514,10 @@ const longestDates = [...new Set(
   .dep-columns {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    /* Each direction is as tall as its own rows. Stretched to the taller one,
+       a quiet evening leaves a box twice its content, which the layout audit
+       reports as empty space. */
+    align-items: start;
     gap: 1.25rem;
     margin-top: 1rem;
     margin-bottom: 1.25rem;

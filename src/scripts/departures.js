@@ -310,9 +310,14 @@ const placeholder = (id) =>
 
 // The first load never makes the board shorter than the page was built with,
 // whatever replaces the placeholder: fewer rows, or one line of error. The
-// page below would otherwise jump up under the reader.
-function holdHeight(el) {
-  el.style.minHeight = `${el.offsetHeight}px`;
+// page below would otherwise jump up under the reader. The hold is on the pair
+// of columns, not on each list, so a direction with one evening departure
+// still ends at its last row instead of standing as a box of empty skeleton.
+const columns = () => document.querySelector(".dep-columns");
+
+function holdHeight() {
+  const el = columns();
+  if (el) el.style.minHeight = `${el.offsetHeight}px`;
 }
 
 let lastLoad = 0;
@@ -321,13 +326,10 @@ let lastLoad = 0;
 // refresh passes false and only the rows that changed move.
 async function loadAll(fresh = false) {
   setDate();
-  ["from-rovar", "from-haugesund"].forEach(id => {
-    const el = document.getElementById(id);
-    if (el && !el.querySelector(".dep-list")) {
-      holdHeight(el);
-      el.innerHTML = placeholder(id);
-    }
-  });
+  const ids = ["from-rovar", "from-haugesund"];
+  const empty = ids.map(id => document.getElementById(id)).filter(el => el && !el.querySelector(".dep-list"));
+  if (empty.length) holdHeight();
+  empty.forEach(el => { el.innerHTML = placeholder(el.id); });
 
   const startTime = osloMidnight(dayOffset);
   const targetDate = selectedDate();
@@ -340,17 +342,15 @@ async function loadAll(fresh = false) {
     render("from-haugesund", filterRoute(haugesund, "to-rovar", targetDate), fresh);
     // A day the reader picks is a change they asked for, so it may shrink.
     if (fresh && lastLoad) {
-      ["from-rovar", "from-haugesund"].forEach(id => {
-        document.getElementById(id)?.style.removeProperty("min-height");
-      });
+      columns()?.style.removeProperty("min-height");
     }
     lastLoad = Date.now();
   } catch (err) {
+    holdHeight();
     ["from-rovar", "from-haugesund"].forEach(id => {
       prevRows.delete(id);
       const el = document.getElementById(id);
       if (!el) return;
-      holdHeight(el);
       el.innerHTML = `<div class="dep-error">${esc(S.error)}</div>`;
     });
   }
