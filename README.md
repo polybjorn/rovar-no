@@ -1,8 +1,10 @@
-# Røvær website
+# rovar.no
 
-A proposed new website for Røvær, a small island outside Haugesund, Norway.
-The current site is [rovar.no](https://rovar.no). This one runs as a preview at
-[polybjorn.github.io/rovar-no](https://polybjorn.github.io/rovar-no/).
+The new website for Røvær, a small island outside Haugesund, Norway, with the
+ferry times, places to stay and eat, and the island's history. It is made for
+the island community board, Røvær øyting, and will replace the current site at
+[rovar.no](https://rovar.no). Until then it runs as a preview at
+[polybjorn.codefloe.page/rovar-no](https://polybjorn.codefloe.page/rovar-no/).
 
 ## How it works
 
@@ -19,6 +21,10 @@ wherever the visitor is.
 Opening dates and hours are in `src/data/season.js`, and prices and contact
 details in `src/data/facts.js`. Each is written once and formatted per language
 at build time.
+
+The texts are the board's own, carried over from the current site with a few
+corrections. The pages set no cookies and load nothing from other websites
+except the ferry departures.
 
 ## Languages
 
