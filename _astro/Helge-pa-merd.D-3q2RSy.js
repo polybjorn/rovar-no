@@ -1,0 +1,1 @@
+var e={src:`/rovar-no/_astro/Rvr_DSC6137_liten.BptNGuhw.jpg`,width:975,height:651,format:`jpg`},t={src:`/rovar-no/_astro/havbrukssenter.B1_EbpAy.jpg`,width:1600,height:846,format:`jpg`},n={src:`/rovar-no/_astro/Helge-pa-merd.BJPpPrYG.jpg`,width:1600,height:1066,format:`jpg`};export{t as n,e as r,n as t};
